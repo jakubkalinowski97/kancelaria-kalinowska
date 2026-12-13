@@ -77,7 +77,7 @@ var config_default = defineConfig({
               "Prawo Rodzinne",
               "Prawo Gospodarcze",
               "Prawo Pracy",
-              "Ochrona Praw Zwierz\u0105t",
+              "Prawna Ochrona Zwierz\u0105t",
               "Porady Prawne"
             ]
           },
