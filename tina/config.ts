@@ -1,7 +1,8 @@
 import { defineConfig } from "tinacms";
 
-// Cloudflare Pages exposes the branch being built as CF_PAGES_BRANCH
-const branch = process.env.CF_PAGES_BRANCH || "main";
+// Your hosting provider likely exposes this as an environment variable
+const branch =
+  "main";
 
 export default defineConfig({
   branch,
