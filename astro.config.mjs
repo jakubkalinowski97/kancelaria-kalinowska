@@ -1,4 +1,5 @@
 // @ts-check
+/* global console */
 import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync } from 'node:fs';
 import { URL } from 'node:url';
