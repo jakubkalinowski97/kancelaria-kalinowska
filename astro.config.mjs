@@ -56,8 +56,9 @@ export default defineConfig({
         const lastmod =
           pathname === '/blog/' ? latestArticleDate : articleDates.get(pathname);
         if (!lastmod && pathname.startsWith('/blog/') && pathname !== '/blog/') {
-          throw new Error(
-            `Sitemap: no publishDate or modifiedDate found for ${pathname} in src/content/blog/`
+          // Never throw here: the sitemap integration would drop the whole sitemap.
+          console.warn(
+            `[sitemap] WARNING: no publishDate or modifiedDate found for ${item.url} in src/content/blog/ (URL does not match a file name); entry kept without lastmod`
           );
         }
         return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
