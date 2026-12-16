@@ -58,18 +58,6 @@ export const categoryToServices: Record<string, Service[]> = {
       url: '/uslugi/prawo-cywilne/',
       description: 'Umowy, odszkodowania, sprawy o zapłatę i roszczenia cywilne.'
     }
-  ],
-  'Prawna ochrona zwierząt': [
-    {
-      title: 'Prawna ochrona zwierząt',
-      url: '/uslugi/ochrona-praw-zwierzat/',
-      description: 'Sprawy o znęcanie się nad zwierzętami i doradztwo w zakresie przepisów o ochronie zwierząt.'
-    },
-    {
-      title: 'Błędy weterynaryjne',
-      url: '/uslugi/bledy-weterynaryjne/',
-      description: 'Dochodzenie roszczeń za szkody wyrządzone zwierzęciu przez błąd lekarza weterynarii.'
-    }
   ]
 };
 

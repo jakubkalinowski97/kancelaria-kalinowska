@@ -11,7 +11,6 @@ import cloudflare from '@astrojs/cloudflare';
 
 const SITE = 'https://kancelariakalinowska.pl';
 const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
-const BUILD_DATE = new Date();
 
 /** Pages that carry `noindex` and therefore stay out of the sitemap. */
 const NOINDEX_PATHS = ['/polityka-prywatnosci/'];
@@ -55,10 +54,13 @@ export default defineConfig({
       serialize(item) {
         const { pathname } = new URL(item.url);
         const lastmod =
-          articleDates.get(pathname) ??
-          (pathname === '/blog/' ? latestArticleDate : undefined) ??
-          BUILD_DATE;
-        return { ...item, lastmod: lastmod.toISOString() };
+          pathname === '/blog/' ? latestArticleDate : articleDates.get(pathname);
+        if (!lastmod && pathname.startsWith('/blog/') && pathname !== '/blog/') {
+          throw new Error(
+            `Sitemap: no publishDate or modifiedDate found for ${pathname} in src/content/blog/`
+          );
+        }
+        return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
       },
     }),
     robotsTxt({
