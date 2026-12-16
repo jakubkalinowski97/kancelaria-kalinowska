@@ -9,7 +9,10 @@ import { getRelatedServices } from '@/utils/relatedContent';
 import { getAbsoluteUrl } from '@/utils/siteConfig';
 
 interface Props {
+  /** Text of the <title> element. */
   title: string;
+  /** The article's own title, used in structured data. */
+  headline: string;
   description: string;
   canonicalURL: URL;
   category: string;
@@ -24,6 +27,7 @@ interface Props {
 
 const {
   title,
+  headline,
   description,
   canonicalURL,
   category,
@@ -60,8 +64,8 @@ const imageUrl = image.startsWith('http')
         <div class="container max-w-4xl">
           <Breadcrumbs
             items={[
-              { name: 'Blog', url: getAbsoluteUrl('blog') },
-              { name: title, url: canonicalURL.toString() },
+              { name: 'Blog', url: getAbsoluteUrl('blog/') },
+              { name: headline, url: canonicalURL.toString() },
             ]}
           />
 
@@ -159,7 +163,7 @@ const imageUrl = image.startsWith('http')
     </article>
 
     <!-- Related Services -->
-    <!-- <RelatedServices services={getRelatedServices(category)} /> -->
+    <RelatedServices services={getRelatedServices(category)} />
 
     <!-- Related Posts -->
     {
@@ -171,7 +175,7 @@ const imageUrl = image.startsWith('http')
               {relatedPosts.map(relatedPost => (
                 <div class="blog-preview-card-wrapper">
                   <a
-                    href={`/blog/${relatedPost.slug}`}
+                    href={`/blog/${relatedPost.slug}/`}
                     class="blog-preview-card"
                   >
                     <div class="blog-preview-image">
@@ -233,12 +237,12 @@ const imageUrl = image.startsWith('http')
   <Fragment
     set:html={toJsonLd(
       generateArticleSchema({
-        title,
+        title: headline,
         description,
         publishDate,
         modifiedDate,
         author,
-        image,
+        image: imageUrl,
         url: canonicalURL.toString(),
       })
     )}

@@ -149,7 +149,7 @@ const API_ENDPOINT = IS_DEV
             <p class="form-privacy-note">
               * Pola wymagane. Przesyłając formularz zgadzasz się na
               przetwarzanie danych osobowych w celu udzielenia odpowiedzi na
-              zapytanie zgodnie z naszą <a href="/polityka-prywatnosci"
+              zapytanie zgodnie z naszą <a href="/polityka-prywatnosci/"
                 >polityką prywatności</a
               >.
             </p>
@@ -225,6 +225,36 @@ const API_ENDPOINT = IS_DEV
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
+  }
+
+  /**
+   * Turnstile is a multi-megabyte download and the form sits at the bottom of
+   * the page, so the script is fetched only once the visitor scrolls near the
+   * form or starts using it, not on every page load.
+   */
+  function loadTurnstileWhenNeeded(form: HTMLFormElement): void {
+    if (!('IntersectionObserver' in window)) {
+      loadTurnstile();
+      return;
+    }
+
+    const interactionEvents = ['focusin', 'pointerdown'];
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) load();
+      },
+      { rootMargin: '600px 0px' }
+    );
+
+    function load(): void {
+      observer.disconnect();
+      interactionEvents.forEach(type => form.removeEventListener(type, load));
+      loadTurnstile();
+    }
+
+    interactionEvents.forEach(type => form.addEventListener(type, load));
+    observer.observe(form);
   }
 
   // Get form elements
@@ -422,8 +452,8 @@ const API_ENDPOINT = IS_DEV
     const elements = getFormElements();
     if (!elements) return;
 
-    // Load Turnstile
-    loadTurnstile();
+    // Load Turnstile once the form is about to be used
+    loadTurnstileWhenNeeded(elements.form);
 
     // Attach form submit handler
     elements.form.addEventListener('submit', event =>

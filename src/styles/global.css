@@ -26,6 +26,21 @@
 }
 
 @layer components {
+  /*
+   * Inline SVG icons (components/ui/Icon.astro). The box mirrors the icon font
+   * they replaced: one em wide and one line high, so `text-*` utilities size it.
+   */
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    height: 1lh;
+    font-size: 24px;
+    line-height: 1;
+    fill: currentColor;
+  }
+
   /* Navigation */
   .nav-container {
     @apply flex justify-between items-center py-4 px-1 sm:px-2 md:px-3 w-[95%] mx-auto;

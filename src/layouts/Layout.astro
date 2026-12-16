@@ -16,10 +16,13 @@ const {
   title,
   description,
   canonicalURL = new URL(Astro.url.pathname, Astro.site),
-  image = new URL('/og-image.png', Astro.site).toString(),
+  image = '/og-image.png',
   ogType = 'website',
   noindex = false,
 } = Astro.props;
+
+// Social networks need an absolute image address; relative paths are resolved against the site.
+const imageURL = new URL(image, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -45,7 +48,7 @@ const {
         basic: {
           title: title,
           type: ogType,
-          image: image,
+          image: imageURL,
           url: canonicalURL.toString(),
         },
         optional: {
@@ -83,17 +86,6 @@ const {
             media: 'print',
             onload: "this.media='all'",
           },
-          {
-            rel: 'preload',
-            as: 'style',
-            href: 'https://fonts.googleapis.com/icon?family=Material+Icons',
-          },
-          {
-            rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/icon?family=Material+Icons',
-            media: 'print',
-            onload: "this.media='all'",
-          },
         ],
         meta: [
           {
@@ -120,16 +112,17 @@ const {
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;500;600;700&display=swap"
       />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      />
     </noscript>
 
     <slot name="head" />
     <ViewTransitions />
-    
-    <script>
+
+    <!--
+      Consent Mode defaults and the global gtag() function. Both analytics scripts
+      are `is:inline` on purpose: Astro would otherwise bundle them into separate
+      modules, where gtag() is not global and the defaults run after Cookiebot.
+    -->
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       
@@ -148,7 +141,7 @@ const {
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1G9FLRS7Z"></script>
-    <script>
+    <script is:inline>
       gtag('js', new Date());
       gtag('config', 'G-G1G9FLRS7Z');
       
