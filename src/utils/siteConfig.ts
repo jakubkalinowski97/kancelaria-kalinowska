@@ -28,9 +28,21 @@ export const SITE_CONFIG = {
     phone: '+48503606738',
     email: 'kontakt@kancelariakalinowska.pl'
   },
+  social: {
+    facebook:
+      'https://www.facebook.com/people/Kancelaria-Radcy-Prawnego-Diana-Magdalena-Kalinowska/61584027161218/'
+  },
   hours: {
     weekdays: { opens: '09:00', closes: '17:00' },
     saturday: 'na umówienie',
     sunday: 'zamknięte'
   }
+};
+
+// Stable identifiers of the structured-data nodes, so that every page
+// refers to the same law office, person and website.
+export const SCHEMA_IDS = {
+  website: `${SITE_URL}/#website`,
+  legalService: `${SITE_URL}/#kancelaria`,
+  person: `${SITE_URL}/o-nas/#diana-magdalena-kalinowska`
 };

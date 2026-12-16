@@ -1,5 +1,5 @@
 // Helper functions for generating schema markup
-import { SITE_URL, SITE_CONFIG } from './siteConfig';
+import { SITE_URL, SITE_CONFIG, SCHEMA_IDS } from './siteConfig';
 
 interface FAQItem {
   question: string;
@@ -33,10 +33,12 @@ export function generateLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': ['LegalService', 'Attorney'],
+    '@id': SCHEMA_IDS.legalService,
     name: SITE_CONFIG.name,
+    description:
+      'Profesjonalne usługi prawne w Białymstoku. Prawo cywilne, karne, rodzinne i gospodarcze, prawo pracy, windykacja należności, ochrona praw zwierząt, błędy weterynaryjne.',
     image: `${SITE_URL}/logo-small.webp`,
-    '@id': SITE_URL,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     telephone: SITE_CONFIG.contact.phone,
     priceRange: '$$',
     address: {
@@ -73,11 +75,21 @@ export function generateLocalBusinessSchema() {
         name: 'Polska'
       }
     ],
-    sameAs: [
-      // TODO: Add social media profiles when available
-      // 'https://www.facebook.com/...',
-      // 'https://www.linkedin.com/in/...'
-    ]
+    founder: { '@id': SCHEMA_IDS.person },
+    sameAs: [SITE_CONFIG.social.facebook]
+  };
+}
+
+export function generateWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SCHEMA_IDS.website,
+    url: `${SITE_URL}/`,
+    name: SITE_CONFIG.name,
+    alternateName: 'Kancelaria Kalinowska',
+    inLanguage: 'pl-PL',
+    publisher: { '@id': SCHEMA_IDS.legalService }
   };
 }
 
@@ -85,19 +97,18 @@ export function generatePersonSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': SCHEMA_IDS.person,
     name: 'Diana Magdalena Kalinowska',
     jobTitle: 'Radca Prawny',
-    worksFor: {
-      '@type': 'LegalService',
-      name: SITE_CONFIG.name
-    },
+    image: `${SITE_URL}/hero1.webp`,
+    worksFor: { '@id': SCHEMA_IDS.legalService },
     address: {
       '@type': 'PostalAddress',
       addressLocality: SITE_CONFIG.address.city,
       addressCountry: SITE_CONFIG.address.country
     },
     telephone: SITE_CONFIG.contact.phone,
-    url: `${SITE_URL}/o-nas`,
+    url: `${SITE_URL}/o-nas/`,
     knowsAbout: [
       'Prawo cywilne',
       'Prawo rodzinne',
@@ -105,7 +116,7 @@ export function generatePersonSchema() {
       'Prawo gospodarcze',
       'Prawo pracy',
       'Windykacja należności',
-      'Prawna ochrona zwięrząt'
+      'Prawna ochrona zwierząt'
     ]
   };
 }
@@ -123,6 +134,25 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
   };
 }
 
+// Article author as a person: the professional title ("r. pr.") goes to
+// `honorificPrefix`, so that `name` holds the first and last name only.
+function generateAuthorSchema(author: string) {
+  const [, honorificPrefix, name] =
+    author.trim().match(/^(r\.\s*pr\.)\s+(.+)$/i) ?? [];
+
+  return {
+    '@type': 'Person',
+    name: name ?? author.trim(),
+    ...(honorificPrefix ? { honorificPrefix } : {}),
+    jobTitle: 'Radca Prawny',
+    url: `${SITE_URL}/o-nas/`
+  };
+}
+
+/**
+ * `title` is the article's own title (no site suffix) and `image`
+ * must be an absolute URL.
+ */
 export function generateArticleSchema(article: {
   title: string;
   description: string;
@@ -140,11 +170,7 @@ export function generateArticleSchema(article: {
     image: article.image || `${SITE_URL}/logo-small.webp`,
     datePublished: article.publishDate.toISOString(),
     dateModified: (article.modifiedDate || article.publishDate).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: article.author,
-      jobTitle: 'Radca Prawny'
-    },
+    author: generateAuthorSchema(article.author),
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,

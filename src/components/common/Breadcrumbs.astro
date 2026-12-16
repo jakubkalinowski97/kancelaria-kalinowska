@@ -15,7 +15,7 @@ const { items } = Astro.props;
 
 // Always include home as first item
 const breadcrumbItems = [
-  { name: 'Strona główna', url: SITE_URL },
+  { name: 'Strona główna', url: `${SITE_URL}/` },
   ...items
 ];
 ---

@@ -48,7 +48,7 @@ function formatDate(date: Date): string {
           {
             sortedPosts.map(post => (
               <div class="blog-card-wrapper animate-on-scroll">
-                <a href={`/blog/${post.slug}`} class="blog-card">
+                <a href={`/blog/${post.slug}/`} class="blog-card">
                   <div class="blog-card-image">
                     <img
                       src={post.data.image}

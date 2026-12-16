@@ -1,0 +1,126 @@
+---
+// Served by Cloudflare Pages with HTTP status 404 for every unknown address.
+// Without this page the host answers 200 with a copy of the homepage.
+import ServiceLayout from '@/layouts/ServiceLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const title =
+  'Nie znaleziono strony (404) - Kancelaria Radcy Prawnego Diana Magdalena Kalinowska';
+const description =
+  'Strona o podanym adresie nie istnieje. Przejdź do strony głównej, listy usług lub skontaktuj się z kancelarią.';
+
+const services = [
+  { name: 'Prawo cywilne', url: '/uslugi/prawo-cywilne/' },
+  { name: 'Prawo karne', url: '/uslugi/prawo-karne/' },
+  { name: 'Prawo rodzinne', url: '/uslugi/prawo-rodzinne/' },
+  { name: 'Prawo gospodarcze', url: '/uslugi/prawo-gospodarcze/' },
+  { name: 'Prawo pracy', url: '/uslugi/prawo-pracy/' },
+  { name: 'Windykacja należności', url: '/uslugi/windykacja-naleznosci/' },
+  { name: 'Prawna ochrona zwierząt', url: '/uslugi/ochrona-praw-zwierzat/' },
+  { name: 'Błędy weterynaryjne', url: '/uslugi/bledy-weterynaryjne/' },
+];
+---
+
+<ServiceLayout title={title} description={description} noindex>
+  <section class="section not-found">
+    <div class="container">
+      <div class="section-header">
+        <p class="not-found-code">Błąd 404</p>
+        <h1 class="section-title">Nie znaleziono strony</h1>
+        <p class="section-description">
+          Strona o tym adresie nie istnieje albo została przeniesiona. Sprawdź
+          adres lub skorzystaj z poniższych odnośników.
+        </p>
+        <div class="not-found-actions">
+          <a href="/" class="btn-primary">Strona główna</a>
+          <a href="/blog/" class="btn-outline">Artykuły</a>
+        </div>
+      </div>
+
+      <div class="not-found-grid">
+        <div class="not-found-card">
+          <h2>Usługi kancelarii</h2>
+          <ul class="not-found-links">
+            {
+              services.map(service => (
+                <li>
+                  <a href={service.url}>{service.name}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="not-found-card">
+          <h2>Kontakt</h2>
+          <div class="not-found-contact">
+            <div class="not-found-contact-item">
+              <Icon name="phone" class="text-xl" />
+              <a href="tel:+48503606738">+48 503 606 738</a>
+            </div>
+            <div class="not-found-contact-item">
+              <Icon name="email" class="text-xl" />
+              <a href="mailto:kontakt@kancelariakalinowska.pl"
+                >kontakt@kancelariakalinowska.pl</a
+              >
+            </div>
+          </div>
+          <p class="not-found-address">
+            ul. Złota 2 lok. 19<br />15-016 Białystok
+          </p>
+          <p class="not-found-address">
+            Poniedziałek - Piątek: 9:00 - 17:00
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceLayout>
+
+<style>
+  .not-found-code {
+    @apply text-sm font-semibold uppercase tracking-widest text-primary-600 mb-4;
+  }
+
+  .not-found-actions {
+    @apply flex flex-wrap items-center justify-center gap-4 mt-10;
+  }
+
+  .not-found-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto;
+  }
+
+  .not-found-card {
+    @apply bg-gray-50 border border-gray-100 rounded-2xl p-8;
+  }
+
+  .not-found-card h2 {
+    @apply font-serif text-2xl font-semibold text-gray-900 mb-6;
+  }
+
+  .not-found-links {
+    @apply list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3;
+  }
+
+  .not-found-links a,
+  .not-found-contact-item a {
+    @apply text-gray-700 font-medium no-underline transition-colors duration-200;
+  }
+
+  .not-found-links a:hover,
+  .not-found-contact-item a:hover {
+    @apply text-primary-600;
+  }
+
+  .not-found-contact-item {
+    @apply flex items-center gap-3 mb-4;
+  }
+
+  .not-found-contact-item .icon {
+    @apply text-primary-600;
+  }
+
+  .not-found-address {
+    @apply text-gray-600 leading-relaxed mt-4;
+  }
+</style>

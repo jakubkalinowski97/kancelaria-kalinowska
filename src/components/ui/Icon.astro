@@ -1,0 +1,33 @@
+---
+// Inline SVG icons (Material Icons glyphs, Apache License 2.0).
+// They replace the Material Icons web font, which cost a 126 KiB download
+// for these few glyphs. Size and colour follow the text: see `.icon` in global.css.
+const ICON_PATHS = {
+  phone:
+    'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+  email:
+    'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
+  list_alt:
+    'M19 5v14H5V5h14m1.1-2H3.9c-.5 0-.9.4-.9.9v16.2c0 .4.4.9.9.9h16.2c.4 0 .9-.5.9-.9V3.9c0-.5-.5-.9-.9-.9zM11 7h6v2h-6V7zm0 4h6v2h-6v-2zm0 4h6v2h-6v-2zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2z',
+  arrow_forward: 'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z',
+} as const;
+
+export interface Props {
+  name: keyof typeof ICON_PATHS;
+  class?: string;
+  // Scoped-style attribute (data-astro-cid-*) passed down by the parent.
+  [attribute: string]: unknown;
+}
+
+const { name, class: className, ...attributes } = Astro.props;
+---
+
+<svg
+  class:list={['icon', className]}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  {...attributes}
+>
+  <path d={ICON_PATHS[name]}></path>
+</svg>

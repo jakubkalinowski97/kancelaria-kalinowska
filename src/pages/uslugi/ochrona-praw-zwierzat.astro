@@ -1,5 +1,6 @@
 ---
 import ServiceLayout from '@/layouts/ServiceLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
 import {
   generateStructuredData,
   generateBreadcrumbSchema,
@@ -9,18 +10,18 @@ import {
 const title =
   'Prawna Ochrona Zwierząt - cała Polska | Działania Pro Bono | Radca Prawny';
 const description =
-  'Prawna ochrona zwięrząt w całej Polsce. Sprawy znęcania się nad zwierzętami, doradztwo w zakresie przepisów. Działania pro bono. Tel: +48 503 606 738.';
+  'Prawna ochrona zwierząt w całej Polsce. Sprawy znęcania się nad zwierzętami, doradztwo w zakresie przepisów. Działania pro bono. Tel: +48 503 606 738.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const breadcrumbs = generateBreadcrumbSchema([
   { name: 'Strona główna', url: 'https://kancelariakalinowska.pl/' },
   { name: 'Usługi', url: 'https://kancelariakalinowska.pl/#uslugi' },
-  { name: 'Prawna ochrona zwięrząt', url: canonicalURL.toString() },
+  { name: 'Prawna ochrona zwierząt', url: canonicalURL.toString() },
 ]);
 
 const serviceSchema = generateServiceSchema({
-  serviceType: 'Prawna ochrona zwięrząt',
-  name: 'Prawna ochrona zwięrząt - cała Polska',
+  serviceType: 'Prawna ochrona zwierząt',
+  name: 'Prawna ochrona zwierząt - cała Polska',
   description:
     'Sprawy dotyczące znęcania się nad zwierzętami, ochrona praw zwierząt, doradztwo w zakresie przepisów o ochronie zwierząt. Specjalistyczna obsługa prawna.',
   url: canonicalURL.toString(),
@@ -145,23 +146,17 @@ const serviceSchema = generateServiceSchema({
           <div class="related-services-grid">
             <h3>Zobacz także</h3>
             <div class="related-grid">
-              <a href="/uslugi/bledy-weterynaryjne" class="related-card">
+              <a href="/uslugi/bledy-weterynaryjne/" class="related-card">
                 <h4>Błędy Weterynaryjne</h4>
-                <span class="material-icons" aria-hidden="true"
-                  >arrow_forward</span
-                >
+                <Icon name="arrow_forward" />
               </a>
-              <a href="/uslugi/prawo-karne" class="related-card">
+              <a href="/uslugi/prawo-karne/" class="related-card">
                 <h4>Prawo Karne</h4>
-                <span class="material-icons" aria-hidden="true"
-                  >arrow_forward</span
-                >
+                <Icon name="arrow_forward" />
               </a>
-              <a href="/uslugi/prawo-cywilne" class="related-card">
+              <a href="/uslugi/prawo-cywilne/" class="related-card">
                 <h4>Prawo Cywilne</h4>
-                <span class="material-icons" aria-hidden="true"
-                  >arrow_forward</span
-                >
+                <Icon name="arrow_forward" />
               </a>
             </div>
           </div>
@@ -169,18 +164,18 @@ const serviceSchema = generateServiceSchema({
 
         <div class="service-sidebar">
           <div class="contact-card">
-            <h3>Prawna ochrona zwięrząt</h3>
+            <h3>Prawna ochrona zwierząt</h3>
             <p>
               Sprawy dotyczące zwierząt wymagają szczególnej wrażliwości i
               znajomości prawa.
             </p>
             <div class="contact-info">
               <div class="contact-item">
-                <span class="material-icons" aria-hidden="true">phone</span>
+                <Icon name="phone" />
                 <a href="tel:+48503606738">+48 503 606 738</a>
               </div>
               <div class="contact-item">
-                <span class="material-icons" aria-hidden="true">email</span>
+                <Icon name="email" />
                 <a href="mailto:kontakt@kancelariakalinowska.pl"
                   >kontakt@kancelariakalinowska.pl</a
                 >
@@ -234,7 +229,7 @@ const serviceSchema = generateServiceSchema({
     @apply w-20 h-20 bg-transparent border-2 border-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-white;
   }
 
-  .service-icon-large .material-icons {
+  .service-icon-large .icon {
     @apply text-4xl;
   }
 
@@ -343,7 +338,7 @@ const serviceSchema = generateServiceSchema({
     @apply flex items-center gap-3 mb-5 py-3;
   }
 
-  .contact-item .material-icons {
+  .contact-item .icon {
     @apply text-primary-600 text-xl;
   }
 
@@ -392,7 +387,7 @@ const serviceSchema = generateServiceSchema({
     @apply font-serif text-base font-medium text-gray-900 m-0;
   }
 
-  .related-card .material-icons {
+  .related-card .icon {
     @apply text-primary-600 text-lg flex-shrink-0;
   }
 

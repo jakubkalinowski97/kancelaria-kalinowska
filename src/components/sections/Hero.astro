@@ -1,5 +1,6 @@
 ---
 // Hero section component
+import Icon from '@/components/ui/Icon.astro';
 ---
 
 <section class="hero" aria-label="Główna sekcja strony - Kancelaria Radcy Prawnego Diana Magdalena Kalinowska">
@@ -23,11 +24,11 @@
         </p>
         <div class="hero-buttons">
           <a href="tel:+48503606738" class="btn-primary">
-            <span class="material-icons text-xl" aria-hidden="true">phone</span>
+            <Icon name="phone" class="text-xl" />
             Zadzwoń
           </a>
           <a href="/#uslugi" class="btn-secondary">
-            <span class="material-icons text-xl" aria-hidden="true">list_alt</span>
+            <Icon name="list_alt" class="text-xl" />
             Zobacz usługi
           </a>
         </div>
